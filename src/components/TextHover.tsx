@@ -1,6 +1,6 @@
 "use client"
 import {useEffect,useRef} from 'react';
-import { useInView, useMotionValue, useSpring } from 'framer-motion';
+import { useInView, useMotionValue, useSpring } from 'motion/react';
 
 export default function TextHover({value}:{value:number}) {
 
@@ -17,13 +17,13 @@ export default function TextHover({value}:{value:number}) {
         }
     },[isInView, value, motionValue]);
 
-    useEffect(()=> {
-        springValue.on("change", (latest) => {
-            if(ref.current) {
+    useEffect(() => {
+        return springValue.on("change", (latest) => {
+            if (ref.current) {
                 ref.current.textContent = Math.floor(latest).toString();
             }
-        })
-    },[springValue]);
+        });
+    }, [springValue]);
 
 
 

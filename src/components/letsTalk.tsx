@@ -1,104 +1,70 @@
 "use client";
 
-import CurvedLoop from "./CurvedLoop";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faWhatsapp,
-  faLinkedinIn,
-  faInstagramSquare,
-  faGithubSquare,
-} from "@fortawesome/free-brands-svg-icons";
-import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import { ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-const links = [
+const SOCIAL_LINKS = [
+  { name: "WhatsApp", href: "https://wa.me/6285122908813" },
   {
-    id: 1,
-    link: "https://wa.me/6285122908813",
-    logo: faWhatsapp,
-    name: "WhatsApp",
-  },
-  {
-    id: 2,
-    link: "https://www.linkedin.com/in/nexxacode-id-4064873a2/",
-    logo: faLinkedinIn,
     name: "LinkedIn",
+    href: "https://www.linkedin.com/in/nexxacode-id-4064873a2/",
   },
   {
-    id: 3,
-    link: "https://www.instagram.com/nexxacodeid?igsh=MTRtdnJ4bXAxaWtodw==",
-    logo: faInstagramSquare,
     name: "Instagram",
+    href: "https://www.instagram.com/nexxacodeid?igsh=MTRtdnJ4bXAxaWtodw==",
   },
-  {
-    id: 4,
-    link: "https://github.com/NexxaCodeID-Agency",
-    logo: faGithubSquare,
-    name: "Github",
-  },
+  { name: "GitHub", href: "https://github.com/NexxaCodeID-Agency" },
 ];
 
 export default function LetsTalk() {
+  const t = useTranslations("contact");
+
   return (
-    <section className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-black px-4 py-16 text-white md:h-screen md:px-6">
-      <div>
-        <div className=" hidden md:flex absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-30">
-          <CurvedLoop
-            marqueeText="Let's Talk Let's Talk Let's Talk Let's Talk Let's Talk Let's Talk Let's Talk Let's Talk "
-            speed={2}
-            curveAmount={0}
-            direction="left"
-            interactive={false}
-            className="custom-text-style text-[7rem] md:text-[12rem] font-bold uppercase"
-          />
-        </div>
-      </div>
-      <div className=" md:hidden relative z-10 flex max-w-3xl flex-col items-center text-center">
-        <p className="mb-3 text-xs uppercase tracking-[0.4em] text-cyan-300 md:text-sm">
-          Open for projects
-        </p>
-        <h2 className="cursor-target font-serif text-4xl font-bold uppercase md:text-7xl">
-          Let&apos;s Talk
-        </h2>
-        <p className="mt-4 text-sm text-white/70 md:text-base">
-          Tell me what you want to build and let&apos;s make the next section
-          count.
-        </p>
-      </div>
-      <div className="mt-12 flex w-full max-w-6xl flex-col rounded-[2rem] border border-white/20 md:mt-80 md:flex-row md:rounded-full">
-        {links.map((link) => (
-          <a
-            key={link.id}
-            href={link.link}
-            target="_blank"
-            className="group relative flex flex-1 cursor-target items-center justify-center gap-3 border-b border-white/20 py-6 transition-all duration-500 hover:bg-[#0a1a1a] rounded-full last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 md:py-8"
-          >
-            <FontAwesomeIcon
-              icon={link.logo}
-              className="w-5 h-5 text-white group-hover:text-cyan-400 transition-colors"
-            />
-            <span className="text-white font-bold uppercase tracking-widest text-sm group-hover:text-cyan-400 transition-colors">
-              {link.name}
-            </span>
-            <FontAwesomeIcon
-              icon={faArrowUpRightFromSquare}
-              className="w-3 h-3 text-white/50 group-hover:text-cyan-400"
-            />
-          </a>
-        ))}
-      </div>
-
-      <div className="mx-auto mt-10 flex w-full max-w-6xl flex-col items-center justify-between border-t border-white/10 pt-8 text-sm text-gray-400 md:mt-20 md:flex-row md:pt-10">
-        <div className="flex items-center gap-10">
-          <h2 className="text-white text-2xl font-bold tracking-tighter">
-            nexxacode
+    <footer
+      id="contact"
+      className="w-full border-t border-white/[0.08] bg-[#0b0b0e] px-6 pb-12 pt-24 text-[#f4f3ef] md:px-10 md:pt-32"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-3xl">
+          <p className="text-sm font-medium text-[#4fe3b5]">{t("label")}</p>
+          <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] md:text-6xl">
+            {t("title")}
           </h2>
-          <p>admin@nexxacodeid.site</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#96969f]">
+            {t("subtitle")}
+          </p>
         </div>
 
-        <div className="mt-5 md:mt-0 flex gap-4">
-          <p>Nexxa Code | 2026 © All Rights Reserved</p>
+        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+          {SOCIAL_LINKS.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between bg-[#0b0b0e] px-6 py-5 text-sm font-medium text-[#f4f3ef] transition-colors hover:bg-[#121216] hover:text-[#4fe3b5]"
+            >
+              <span>{item.name}</span>
+              <ArrowUpRight className="h-4 w-4 text-[#96969f] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4fe3b5]" />
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 text-sm text-[#96969f] sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+            <span className="font-semibold tracking-tight text-[#f4f3ef]">
+              NexxaCodeID
+            </span>
+            <a
+              href="mailto:admin@nexxacodeid.site"
+              className="transition-colors hover:text-[#f4f3ef]"
+            >
+              admin@nexxacodeid.site
+            </a>
+          </div>
+          <p>© 2026 NexxaCodeID. Kediri, Indonesia.</p>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }

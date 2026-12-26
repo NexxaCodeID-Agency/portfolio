@@ -354,7 +354,6 @@ export default function HeroCanvas() {
         icoArr[i + 2] = oz * d;
       }
       icoPosAttr.needsUpdate = true;
-      icoGeo.computeVertexNormals();
 
       ico.rotation.x = t * 0.15 + my * 0.3;
       ico.rotation.y = t * 0.2 + mx * 0.3;

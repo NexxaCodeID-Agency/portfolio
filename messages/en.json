@@ -1,100 +1,113 @@
 {
   "navbar": {
-    "home": "HOME",
-    "about": "ABOUT",
-    "services": "SERVICES",
-    "avilable": "Available for work ✦ Available for work ✦ "
+    "home": "Home",
+    "products": "Products",
+    "work": "Archive",
+    "services": "Focus",
+    "about": "Direction",
+    "contact": "Contact",
+    "avilable": "Currently building Aethra & game projects"
   },
-
   "home": {
-    "title": "DESIGNER & WEB DEVELOPER EXPERT",
-    "subtitle1": "Agency-level web development services at freelancer rates",
-    "subtitle2": "our mission is to design and develop a website that you and your audience love .",
-    "rotatedText1": "YEARS OF",
-    "rotatedText2": "EXPERIENCE IN",
-    "rotatedText3": "WEB DEVELOPMENT",
-    "about": "About"
+    "title": "NexxaCodeID — AI Agent & Game Development Studio",
+    "subtitle1": "Building AI agents and games for the next generation of products.",
+    "subtitle2": "NexxaCodeID evolved from a web agency into a product studio — focused on Aethra and interactive game development, backed by production systems engineering.",
+    "ctaPrimary": "Explore Aethra",
+    "ctaSecondary": "View Web Archive",
+    "rotatedText1": "Years",
+    "rotatedText2": "Experience shipping",
+    "rotatedText3": "production systems & digital products",
+    "about": "Technical Foundation"
   },
-
+  "flagship": {
+    "label": "In Development",
+    "title": "Two flagship tracks we are building now",
+    "aethra": {
+      "status": "In Development",
+      "name": "Aethra",
+      "tagline": "Desktop AI agent built for local workspaces",
+      "description": "Connects AI assistants directly to local codebases, two-gate permission guards, active skill stacks, and the Roblox Studio bridge in one fast, controlled workflow.",
+      "highlights": [
+        "Workspace MCP & Safe Patching",
+        "Active Skills & Rules Stack",
+        "Roblox Studio Bridge Integration",
+        "Automatic Undo Backups"
+      ],
+      "previewLabel": "Architecture preview",
+      "cta": "Follow Progress"
+    },
+    "game": {
+      "status": "Research & Prototype",
+      "name": "Nexxa Game Lab",
+      "tagline": "Interactive game development & gameplay systems",
+      "description": "Exploring game mechanics, multiplayer architecture, and in-engine automation tooling to ship sharp, lightweight interactive experiences.",
+      "highlights": [
+        "Core Loop & Mechanics Design",
+        "Structured Scripts & Assets",
+        "Roblox Studio Workflow Tooling"
+      ],
+      "cta": "Discuss Collaboration"
+    },
+    "direction": {
+      "label": "Founder Note",
+      "quote": "Standard websites are rapidly becoming automated. We chose to go deeper — building AI agent tooling and game experiences that demand real systems engineering.",
+      "attribution": "NexxaCodeID · Kediri, Indonesia"
+    }
+  },
   "about": {
     "items": [
-      "Infrastructure & Government Systems Specialist – Extensive experience in managing and maintaining server infrastructures for various local government agencies, ensuring high availability and seamless public service operations.",
-      "Dedicated Cyber Security Division – A specialized unit focused on system penetration testing, sensitive data auditing, and robust server protection to mitigate external digital threats for both public and corporate sectors.",
-      "Advanced UI/UX Design & Digital Architecture – Defining new visual standards through deep user experience research, delivering modern, exclusive, and highly intuitive interfaces that prioritize user engagement.",
-      "Fullstack Web Engineering – Developing high-performance web ecosystems using PHP, JavaScript, and Laravel, capable of handling large-scale data traffic with absolute responsiveness.",
-      "Clean Code & Scalable Architecture – Prioritizing organized and maintainable code structures, ensuring every digital product we build is ready for seamless future scaling and feature integration.",
-      "Digital Conversion & Strategic Marketing Design – Crafting result-oriented visual strategies that help clients boost business conversion rates through a powerful and optimized digital presence.",
-      "Interactive Motion & Visual Experience – Bringing a new dimension to the web through premium animations, Lottie integrations, and unique interactions that create a lasting impression on every user.",
-      "Digital Innovation & Security-First Strategy – Integrating the latest technological innovations with advanced cyber security to provide future-proof digital solutions for modern businesses."
+      "AI Agent Tooling — Designing safe bridges between AI models, local project files, terminals, and structured rules.",
+      "Game Systems & Interactivity — Focused on frame performance, tight mechanics, and maintainable script architecture.",
+      "Full-Stack & API Architecture — Real production experience across Next.js, TypeScript, Go, PHP, and Laravel.",
+      "Infrastructure & Public Systems — Experience maintaining high-availability servers for local government services.",
+      "Security by Default — Layered permission controls, vulnerability audits, and automated backups from day one.",
+      "Clean, Scalable Code — Modular systems built to be audited, tested, and extended as products grow.",
+      "Lightweight Performance — Every kilobyte of JavaScript and motion earns its place across mobile and desktop.",
+      "Product Over Ornament — Prioritizing clarity, real user utility, and steady, verifiable releases."
     ]
   },
-
   "project": {
-    "title": "The Ultimate <br></br> development studio",
-    "text": "We build beautiful products with the latest technologies and frameworks. We are a team of passionate developers and designers that love to build amazing products.",
-    "btn": "See more"
+    "label": "Selected Web Archive",
+    "title": "Production foundation already shipped",
+    "text": "Past production web builds from our studio's earlier chapter — proof of execution before focusing our energy on AI agents and games.",
+    "btn": "View full archive"
   },
-
   "services": {
-    "circular": "WEB*PROGRAMMING*",
-    "badge": "How Can I Help?",
-    "title": "Services",
-    "stats": {
-      "tracks": "Service Tracks",
-      "delivery": "Delivery Focus",
-      "clean": "UI + Frontend"
-    },
+    "label": "Focus & Collaboration",
+    "title": "Where we create the highest leverage",
     "cta": {
-      "question": "Need a stronger landing page?",
-      "description": "If you want, I can take this further with a proper CTA connected to WhatsApp, email, or a contact form that fits the flow of the page.",
-      "button": "Let's Talk"
+      "question": "Interested in collaborating on AI agents, games, or custom systems?",
+      "description": "We are open to early testers for Aethra, game dev collaborators, and engineering builds that go beyond templates.",
+      "button": "Message on WhatsApp"
     },
     "list": [
       {
-        "title": "SEO Optimization",
-        "description": "We elevate your digital presence by aligning search intent with technical precision, ensuring your brand ranks where it matters most.",
-        "detail": "Focused on keyword strategy, technical site audits, and high-authority backlink architecture.",
-        "meta": "Ahrefs, Google Search Console, On-page/Off-page SEO"
+        "title": "AI Tooling & Automation",
+        "description": "AI agent integration, MCP workflows, and safe workspace automation for developer and operations teams.",
+        "detail": "Built around permission guards, safe file patching, and real workflow leverage.",
+        "meta": "MCP · Desktop Agent · Workflow"
       },
       {
-        "title": "WEB DEVELOPMENT",
-        "description": "I could transform static designs into websites that are fast, responsive, and feel premium across every screen size.",
-        "detail": "Clean builds, organized component structure, and a consistent user experience throughout.",
-        "meta": "Next.js, responsive build, production-ready frontend"
+        "title": "Game Development",
+        "description": "Prototyping, gameplay systems engineering, and performance tuning for modern interactive experiences.",
+        "detail": "Structured from core loop and clean game UI through Roblox Studio automation.",
+        "meta": "Roblox Studio · Luau · Systems"
       },
       {
-        "title": "System Maintenance",
-        "description": "We keep your digital assets running at peak performance, providing a secure and seamless experience through proactive updates and monitoring.",
-        "detail": "Focused on security patching, database optimization, and real-time performance tuning.",
-        "meta": "Uptime monitoring, Security audits, Automated backups"
+        "title": "Web & Systems Engineering",
+        "description": "Custom high-performance web products when projects outgrow standard templates.",
+        "detail": "Clean architecture, Core Web Vitals optimization, technical SEO, and ongoing maintenance.",
+        "meta": "Next.js · TypeScript · Infrastructure"
       }
     ]
   },
-
-  "partners": {
-    "badge": "Collaborative Excellence",
-    "title": "our partners",
-    "list": [
-      {
-        "name": "Raditya Rangga Pratama",
-        "role": "Cyber Security Specialist",
-        "desc": "Expert collaborator specialized in high-end project delivery and secure infrastructure."
-      },
-      {
-        "name": "Fathir Robbany Giblatar",
-        "role": "Project Manager",
-        "desc": "Expert collaborator specialized in high-end project delivery and secure infrastructure."
-      },
-      {
-        "name": "Fang Xiao",
-        "role": "FullStack Developer",
-        "desc": "Expert collaborator specialized in high-end project delivery and secure infrastructure."
-      }
-    ]
+  "contact": {
+    "label": "Contact",
+    "title": "Connect for what comes next.",
+    "subtitle": "Open for early Aethra feedback, game dev collaborations, and custom engineering work."
   },
-
   "work": {
-    "work": "Recent Work",
+    "work": "Archive",
     "btn": "Go Back"
   }
 }

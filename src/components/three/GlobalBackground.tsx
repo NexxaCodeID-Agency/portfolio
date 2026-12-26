@@ -13,6 +13,7 @@ export default function GlobalBackground() {
   useEffect(() => {
     const container = divRef.current;
     if (!container || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     try {
       const probe = document.createElement("canvas");
@@ -138,7 +139,16 @@ export default function GlobalBackground() {
 
     let raf: number;
     let t = 0;
+    let paused = document.hidden;
+    const onVisibility = () => {
+      paused = document.hidden;
+      if (!paused) raf = requestAnimationFrame(tick);
+      else cancelAnimationFrame(raf);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     const tick = () => {
+      if (paused) return;
       raf = requestAnimationFrame(tick);
       t += 0.016;
 
@@ -177,6 +187,7 @@ export default function GlobalBackground() {
 
     return () => {
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       farGeo.dispose();

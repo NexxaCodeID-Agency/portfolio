@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import { Menu, X } from "lucide-react";
 import {
   motion,
   AnimatePresence,
@@ -224,12 +224,12 @@ export const MobileNavToggle = ({
   onClick: () => void;
 }) => {
   return isOpen ? (
-    <IconX
+    <X
       className="text-white dark:text-white/60 backdrop-blur-3xl"
       onClick={onClick}
     />
   ) : (
-    <IconMenu2
+    <Menu
       className="text-white dark:text-white/60 backdrop-blur-3xl"
       onClick={onClick}
     />

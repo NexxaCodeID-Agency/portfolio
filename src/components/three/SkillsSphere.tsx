@@ -100,8 +100,13 @@ export default function SkillsSphere() {
     const dust = new THREE.Points(dustGeo, dustMat);
     scene.add(dust);
 
-    // ── Logo Sprites positioned on sphere ─────────────────────────────────
+    // ── Logo Sprites positioned on sphere (reuse 5 cached textures) ───────
     const loader = new THREE.TextureLoader();
+    const textures = ICONS.map((icon) => {
+      const tex = loader.load(icon.src);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    });
     const sprites: { sprite: THREE.Sprite; basePos: THREE.Vector3 }[] = [];
 
     const total = 14;
@@ -114,11 +119,10 @@ export default function SkillsSphere() {
       const y = r * Math.sin(theta) * Math.sin(phi);
       const z = r * Math.cos(phi);
 
-      const icon = ICONS[i % ICONS.length];
-      const tex = loader.load(icon.src);
-      tex.colorSpace = THREE.SRGBColorSpace;
+      const idx = i % ICONS.length;
+      const icon = ICONS[idx];
       const mat = new THREE.SpriteMaterial({
-        map: tex,
+        map: textures[idx],
         transparent: true,
         opacity: 0.95,
         depthWrite: false,
@@ -225,9 +229,11 @@ export default function SkillsSphere() {
       pulseMat.dispose();
       for (const s of sprites) {
         const m = s.sprite.material as THREE.SpriteMaterial;
-        m.map?.dispose();
         m.dispose();
         scene.remove(s.sprite);
+      }
+      for (const tex of textures) {
+        tex.dispose();
       }
       renderer.dispose();
       if (container.contains(renderer.domElement)) {

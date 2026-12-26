@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://nexxacodeid.site"),
   // Catchy title with your 3 main keywords
-  title: "NexxaCodeID | Web Developer, SEO Expert & Website Maintenance",
+  title: "NexxaCodeID | AI Agent, Game Development & Systems Studio",
   description:
-    "NexxaCodeID provides agency-level Web Development, professional SEO optimization, and reliable Website Maintenance services. High-performance digital solutions built for scale.",
+    "NexxaCodeID builds Aethra (workspace AI agent) and interactive games, backed by years of production web and systems engineering.",
   keywords: [
     "Web Developer",
     "SEO Expert",

@@ -1,200 +1,124 @@
 "use client";
+
+import Image from "next/image";
 import { motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/lib/navigation";
 import { useTranslations } from "next-intl";
 
 const PROJECTS = [
-    {
+  {
     title: "KediriKita",
     link: "https://www.kedirikita.id/",
     thumbnail: "/KediriKita.png",
-    tag: "Destination Web",
-    desc: "Kediri Kita is an interactive digital portal that presents regional data, exploration maps, and 360° virtual tours of Kediri destinations in a modern format, with multi-language support.",
+    tag: "Destination Portal",
+    desc: "Portal digital interaktif berisi data daerah, peta eksplorasi, dan tur virtual 360° Kediri dengan dukungan multi-bahasa.",
   },
   {
     title: "AikoCare",
     link: "https://aikocare.vercel.app/",
     thumbnail: "/aikocare.png",
     tag: "Healthcare",
-    desc: "Modern healthcare platform with intuitive UI/UX",
-  },
-  {
-    title: "ThunderAi",
-    link: "https://chat-ai-sigma.vercel.app/",
-    thumbnail: "/thunderAi.png",
-    tag: "AI · Chat",
-    desc: "AI-powered conversational interface (Demo)",
-  },
-  {
-    title: "YayasanNivara",
-    link: "https://yayasan-nivara-indonesia.vercel.app/",
-    thumbnail: "/yayasannivara.png",
-    tag: "Foundation",
-    desc: "Non-profit foundation web presence for Indonesia",
+    desc: "Platform layanan kesehatan modern dengan alur navigasi jernih dan pengalaman mobile-first.",
   },
   {
     title: "Nocturn",
     link: "https://nocturn-pro.vercel.app/",
     thumbnail: "/nocturn.png",
-    tag: "Music Player",
-    desc: "Nocturn is a web-based music player designed for a seamless and immersive listening experience — right from your browser, no installation needed.",
+    tag: "Web Application",
+    desc: "Pemutar musik berbasis browser yang dirancang cepat, imersif, dan tanpa instalasi tambahan.",
+  },
+  {
+    title: "YayasanNivara",
+    link: "https://yayasan-nivara-indonesia.vercel.app/",
+    thumbnail: "/yayasannivara.png",
+    tag: "Non-Profit",
+    desc: "Kehadiran digital yayasan nirlaba Indonesia dengan struktur informasi jelas dan aksesibilitas tinggi.",
+  },
+  {
+    title: "ThunderAi",
+    link: "https://chat-ai-sigma.vercel.app/",
+    thumbnail: "/thunderAi.png",
+    tag: "AI Interface · Demo",
+    desc: "Antarmuka percakapan berbasis AI untuk demonstrasi interaksi cepat di browser.",
   },
 ];
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 36 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-  },
-};
 
 export default function ProjectCards() {
   const t = useTranslations("project");
 
   return (
-    <section className="w-full px-4 py-16 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        {/* ── Header ─────────────────────────────────────────────────────── */}
-        <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-cyan-400"
-            >
-              Selected Work
-            </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.08 }}
-              className="text-3xl font-bold text-white md:text-5xl"
-            >
-              {t.rich("title", { br: () => <br /> })}
-            </motion.h2>
+    <section id="work" className="w-full px-6 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-14 flex flex-col gap-6 border-b border-white/[0.08] pb-10 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl">
+            <p className="text-sm font-medium text-[#4fe3b5]">{t("label")}</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#f4f3ef] md:text-5xl">
+              {t("title")}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#96969f]">
+              {t("text")}
+            </p>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+          <Link
+            href="/work"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/[0.14] px-5 py-2.5 text-sm font-medium text-[#f4f3ef] transition-colors hover:border-[#4fe3b5]/60 hover:text-[#4fe3b5]"
           >
-            <Link href="/work">
-              <button className="group flex cursor-target items-center gap-2.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white/60 transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-400/[0.07] hover:text-cyan-300">
-                {t("btn")}
-                <svg
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    d="M1 7h12M8 2l5 5-5 5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
-            </Link>
-          </motion.div>
+            {t("btn")}
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
 
-        {/* ── Card Grid ──────────────────────────────────────────────────── */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5"
-        >
-          {PROJECTS.map((project, i) => (
-            <motion.div key={project.title} variants={cardVariants}>
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative block h-[260px] overflow-hidden rounded-2xl border border-white/[0.07] bg-neutral-950 cursor-target
-                  transition-all duration-500
-                  hover:border-cyan-400/[0.22]
-                  hover:shadow-[0_0_40px_rgba(71,255,224,0.08),0_24px_60px_rgba(0,0,0,0.55)]
-                  md:h-[340px]"
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+          {PROJECTS.map((project, index) => (
+            <motion.a
+              key={project.title}
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24) }}
+              className={`group flex flex-col ${index === 0 ? "md:col-span-2" : ""}`}
+            >
+              <div
+                className={`relative w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111115] transition-colors duration-300 group-hover:border-white/[0.22] ${
+                  index === 0 ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[16/10]"
+                }`}
               >
-                {/* Background image */}
-                <img
+                <Image
                   src={project.thumbnail}
                   alt={project.title}
-                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  fill
+                  priority={index === 0}
+                  sizes={
+                    index === 0
+                      ? "(max-width: 768px) 100vw, 1152px"
+                      : "(max-width: 768px) 100vw, 560px"
+                  }
+                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                 />
+              </div>
 
-                {/* Gradient overlay — always on */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-
-                {/* Hover tint */}
-                <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                {/* Index number (top-left) */}
-                <div className="absolute left-5 top-5 text-[11px] font-mono font-semibold text-white/25">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-
-                {/* Bottom content */}
-                <div className="absolute bottom-0 left-0 w-full px-5 pb-5 pt-8 md:px-6 md:pb-6">
-                  {/* Tag */}
-                  <div className="mb-2.5 inline-flex items-center rounded-full border border-white/[0.1] bg-white/[0.05] px-2.5 py-[3px] text-[10px] font-medium uppercase tracking-wider text-white/40">
-                    {project.tag}
-                  </div>
-
-                  {/* Title + arrow row */}
-                  <div className="flex items-end justify-between gap-3">
-                    <h3 className="text-lg font-bold leading-tight text-white md:text-xl">
+              <div className="mt-5 flex items-start justify-between gap-4">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3 className="text-xl font-semibold tracking-[-0.02em] text-[#f4f3ef] transition-colors group-hover:text-[#4fe3b5]">
                       {project.title}
                     </h3>
-                    {/* Arrow button */}
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-black/50 backdrop-blur-sm transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/[0.1]">
-                      <svg
-                        className="h-3.5 w-3.5 text-white/40 transition-colors duration-300 group-hover:text-cyan-400"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                      >
-                        <path
-                          d="M2 10L10 2M10 2H4M10 2V8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
+                    <span className="text-xs text-[#96969f]">{project.tag}</span>
                   </div>
-
-                  {/* Description — slides in on hover */}
-                  <div className="grid transition-all duration-500 [grid-template-rows:0fr] group-hover:[grid-template-rows:1fr]">
-                    <div className="overflow-hidden">
-                      <p className="mt-2 text-sm leading-relaxed text-white/45">
-                        {project.desc}
-                      </p>
-                    </div>
-                  </div>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#96969f]">
+                    {project.desc}
+                  </p>
                 </div>
-
-                {/* Neon ring on hover */}
-                <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 ring-1 ring-inset ring-cyan-400/[0.18] transition-opacity duration-500 group-hover:opacity-100" />
-              </a>
-            </motion.div>
+                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-[#96969f] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4fe3b5]" />
+              </div>
+            </motion.a>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
